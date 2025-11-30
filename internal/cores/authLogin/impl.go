@@ -36,9 +36,9 @@ func buildRequest(req Request) authLoginDb.Request {
 
 func buildResponse(res *authLoginDb.Response) *Response {
 	return &Response{
-		Id:       res.Id,
+		Id:       res.ID.Hex(),
 		Name:     res.Name,
 		Email:    res.Email,
-		CreateAt: res.CreateAt,
+		CreateAt: res.CreatedAt,
 	}
 }

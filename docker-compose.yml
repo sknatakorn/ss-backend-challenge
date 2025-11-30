@@ -23,7 +23,7 @@ services:
       - mongo
     environment:
       MONGO_URI: "mongodb://root:example@mongo:27017/"
-      DB_NAME: "mydb"
+      DB_NAME: "test"
 
 volumes:
   mongo_data:

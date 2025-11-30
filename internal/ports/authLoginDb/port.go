@@ -1,6 +1,11 @@
 package authLoginDb
 
-import "context"
+import (
+	"context"
+	"time"
+
+	"go.mongodb.org/mongo-driver/bson/primitive"
+)
 
 type Port interface {
 	Execute(ctx context.Context, req Request) (*Response, error)
@@ -11,11 +16,11 @@ type Request struct {
 }
 
 type Response struct {
-	Id       string `json:"id"`
-	Name     string `json:"name"`
-	Email    string `json:"email"`
-	Password string `json:"password"`
-	CreateAt string `json:"createAt"`
+	ID        primitive.ObjectID `bson:"_id,omitempty" json:"id"`
+	Name      string             `bson:"name" json:"name"`
+	Email     string             `bson:"email" json:"email"`
+	Password  string             `bson:"password" json:"-"`
+	CreatedAt time.Time          `bson:"created_at" json:"created_at"`
 }
 
 func (Response) TableName() string {

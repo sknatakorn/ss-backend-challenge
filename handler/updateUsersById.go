@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"net/http"
 	"ss-backend-challenge/infrastructure"
 	"ss-backend-challenge/internal/cores/updateUsersById"
 
@@ -20,12 +21,12 @@ func (hdl updateUserByIdHdl) HandlerFunc(c *gin.Context) {
 	var request updateUsersById.Request
 	if err := c.ShouldBindJSON(&request); err != nil {
 		c.Error(err)
-		c.AbortWithStatusJSON(infrastructure.GetCodeError(err), gin.H{"status": false, "message": err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 	var validate = validator.New()
 	if err := validate.Struct(request); err != nil {
-		c.JSON(400, gin.H{"error": err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 	err := hdl.updateUsersById.Execute(c.Request.Context(), request)
@@ -34,5 +35,5 @@ func (hdl updateUserByIdHdl) HandlerFunc(c *gin.Context) {
 		c.AbortWithStatusJSON(infrastructure.GetCodeError(err), gin.H{"status": false, "message": err.Error()})
 		return
 	}
-	c.JSON(200, "Update Success!")
+	c.JSON(http.StatusOK, "Update Success!")
 }

@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"net/http"
 	"ss-backend-challenge/infrastructure"
 	"ss-backend-challenge/internal/cores/deleteUsersById"
 
@@ -22,7 +23,7 @@ func (hdl deleteUserByIdHdl) HandlerFunc(c *gin.Context) {
 	request.Id = c.Param("id")
 	var validate = validator.New()
 	if err := validate.Struct(request); err != nil {
-		c.JSON(400, gin.H{"error": err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 	err := hdl.deleteUsersById.Execute(c.Request.Context(), request)
@@ -31,5 +32,5 @@ func (hdl deleteUserByIdHdl) HandlerFunc(c *gin.Context) {
 		return
 	}
 
-	c.JSON(200, "Delete Success")
+	c.JSON(http.StatusOK, "Delete Success")
 }

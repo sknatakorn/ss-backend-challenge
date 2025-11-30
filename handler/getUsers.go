@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"net/http"
 	"ss-backend-challenge/infrastructure"
 	"ss-backend-challenge/internal/cores/getUsers"
 
@@ -23,5 +24,5 @@ func (hdl getUsersHdl) HandlerFunc(c *gin.Context) {
 		c.AbortWithStatusJSON(infrastructure.GetCodeError(err), gin.H{"status": false, "message": err.Error()})
 		return
 	}
-	c.JSON(200, res)
+	c.JSON(http.StatusOK, res)
 }

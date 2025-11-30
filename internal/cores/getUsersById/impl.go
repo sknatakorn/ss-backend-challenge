@@ -28,7 +28,7 @@ func buildRequest(req Request) getUsersByIdDb.Request {
 }
 func buildResponse(res *getUsersByIdDb.Response) *Response {
 	return &Response{
-		ID:        res.ID,
+		ID:        res.ID.Hex(),
 		Name:      res.Name,
 		Email:     res.Email,
 		CreatedAt: res.CreatedAt,

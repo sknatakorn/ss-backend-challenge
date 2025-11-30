@@ -20,7 +20,7 @@ type Response struct {
 	Name      string             `bson:"name" json:"name"`
 	Email     string             `bson:"email" json:"email"`
 	Password  string             `bson:"password" json:"-"`
-	CreatedAt time.Time          `bson:"created_at" json:"created_at"`
+	CreatedAt time.Time          `bson:"createdAt" json:"createdAt"`
 }
 
 func (Response) TableName() string {

@@ -21,13 +21,12 @@ func NewCreateUserByIdHdl(createUsers createUsers.Service) *createUserHdl {
 func (hdl createUserHdl) HandlerFunc(c *gin.Context) {
 	var request createUsers.Request
 	if err := c.ShouldBindJSON(&request); err != nil {
-		c.Error(err)
-		c.AbortWithStatusJSON(infrastructure.GetCodeError(err), gin.H{"status": false, "message": err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 	var validate = validator.New()
 	if err := validate.Struct(request); err != nil {
-		c.JSON(400, gin.H{"error": err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 
@@ -38,6 +37,6 @@ func (hdl createUserHdl) HandlerFunc(c *gin.Context) {
 		return
 	}
 	token, _ := middleware.GenerateJWT(res.Id, request.Email)
-	c.JSON(http.StatusOK, gin.H{"user": request, "token": token})
+	c.JSON(http.StatusCreated, gin.H{"id": res.Id, "token": token})
 
 }
