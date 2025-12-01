@@ -8,8 +8,9 @@ Build a simple RESTful API in Golang that manages a list of users. Use MongoDB f
 ## How  to test this Repo
 
 Setup Enviorment
-
+````
 docker-compose up --build
+````
 to build go api on port 8080 and mongo db on port 27017
 
 After Setup you can test with sample curl 
@@ -36,7 +37,9 @@ curl --location 'http://localhost:8080/auth/login' \
 }'
 ````
 
-after you create user or login success you will get jwt token from response please set Header Request in fields 
+## after you create user or login success 
+
+you will get jwt token from response please set Header Request in fields 
 'Authorization' with value 'Bearer {{token from response}} to validate jwt token pass for below api 
 
 Get All user
@@ -73,5 +76,6 @@ curl --location --request DELETE 'http://localhost:8080/users/692b15a4dcb8f6870d
 --data ''
 ````
 
-Hope you enjoy 
+Hope you enjoy !
+
 Thank you 
