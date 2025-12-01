@@ -1,0 +1,16 @@
+app:
+  name: ss-backend-challenge
+  port: 8080
+
+
+mongo:
+  username: root
+  password: example
+  host: mongo
+  port: 27017
+  test-db:
+    name: test 
+    user-collection : user
+
+jwt:
+  secret: test
